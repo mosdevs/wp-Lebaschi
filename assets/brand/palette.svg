@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="title desc" font-family="DejaVu Sans,Arial,sans-serif">
+  <title id="title">رنگ‌های لباس چی</title>
+  <desc id="desc">ردیف اول از نشان، دو ردیف میانی از عکاسی و ویدئو، ردیف آخر پیشنهاد برای رابط وب است. همهٔ کدها در راهنمای متنی تکرار شده‌اند.</desc>
+  <g transform="translate(0 0)" fill="#111111">
+    <rect width="240" height="110" fill="#FEF9E5"/>
+    <text x="18" y="39" font-size="20" font-weight="bold">Paper</text>
+    <text x="18" y="82" font-family="DejaVu Sans Mono,monospace" font-size="27">#FEF9E5</text>
+  </g>
+  <g transform="translate(240 0)" fill="#111111">
+    <rect width="240" height="110" fill="#E8581E"/>
+    <text x="18" y="39" font-size="20" font-weight="bold">Globe</text>
+    <text x="18" y="82" font-family="DejaVu Sans Mono,monospace" font-size="27">#E8581E</text>
+  </g>
+  <g transform="translate(480 0)" fill="#FFFFFF">
+    <rect width="240" height="110" fill="#000000"/>
+    <text x="18" y="39" font-size="20" font-weight="bold">Outline</text>
+    <text x="18" y="82" font-family="DejaVu Sans Mono,monospace" font-size="27">#000000</text>
+  </g>
+  <g transform="translate(720 0)" fill="#111111">
+    <rect width="240" height="110" fill="#FFFFFF"/>
+    <text x="18" y="39" font-size="20" font-weight="bold">Lettering</text>
+    <text x="18" y="82" font-family="DejaVu Sans Mono,monospace" font-size="27">#FFFFFF</text>
+  </g>
+  <g transform="translate(0 110)" fill="#FFFFFF">
+    <rect width="240" height="110" fill="#D60933"/>
+    <text x="18" y="39" font-size="20" font-weight="bold">Backdrop</text>
+    <text x="18" y="82" font-family="DejaVu Sans Mono,monospace" font-size="27">#D60933</text>
+  </g>
+  <g transform="translate(240 110)" fill="#FFFFFF">
+    <rect width="240" height="110" fill="#202942"/>
+    <text x="18" y="39" font-size="20" font-weight="bold">Navy</text>
+    <text x="18" y="82" font-family="DejaVu Sans Mono,monospace" font-size="27">#202942</text>
+  </g>
+  <g transform="translate(480 110)" fill="#111111">
+    <rect width="240" height="110" fill="#B4AD89"/>
+    <text x="18" y="39" font-size="20" font-weight="bold">Khaki</text>
+    <text x="18" y="82" font-family="DejaVu Sans Mono,monospace" font-size="27">#B4AD89</text>
+  </g>
+  <g transform="translate(720 110)" fill="#FFFFFF">
+    <rect width="240" height="110" fill="#776C6A"/>
+    <text x="18" y="39" font-size="20" font-weight="bold">Mocha</text>
+    <text x="18" y="82" font-family="DejaVu Sans Mono,monospace" font-size="27">#776C6A</text>
+  </g>
+  <g transform="translate(0 220)" fill="#FFFFFF">
+    <rect width="240" height="110" fill="#86542C"/>
+    <text x="18" y="39" font-size="20" font-weight="bold">Brick</text>
+    <text x="18" y="82" font-family="DejaVu Sans Mono,monospace" font-size="27">#86542C</text>
+  </g>
+  <g transform="translate(240 220)" fill="#FFFFFF">
+    <rect width="240" height="110" fill="#51709E"/>
+    <text x="18" y="39" font-size="20" font-weight="bold">Sky</text>
+    <text x="18" y="82" font-family="DejaVu Sans Mono,monospace" font-size="27">#51709E</text>
+  </g>
+  <g transform="translate(480 220)" fill="#111111">
+    <rect width="240" height="110" fill="#DBC4D8"/>
+    <text x="18" y="39" font-size="20" font-weight="bold">Lilac</text>
+    <text x="18" y="82" font-family="DejaVu Sans Mono,monospace" font-size="27">#DBC4D8</text>
+  </g>
+  <g transform="translate(720 220)" fill="#FFFFFF">
+    <rect width="240" height="110" fill="#64686C"/>
+    <text x="18" y="39" font-size="20" font-weight="bold">Asphalt</text>
+    <text x="18" y="82" font-family="DejaVu Sans Mono,monospace" font-size="27">#64686C</text>
+  </g>
+  <g transform="translate(0 330)" fill="#FFFFFF">
+    <rect width="240" height="110" fill="#111111"/>
+    <text x="18" y="39" font-size="20" font-weight="bold">Ink</text>
+    <text x="18" y="82" font-family="DejaVu Sans Mono,monospace" font-size="27">#111111</text>
+  </g>
+  <g transform="translate(240 330)" fill="#FFFFFF">
+    <rect width="240" height="110" fill="#5F5B51"/>
+    <text x="18" y="39" font-size="20" font-weight="bold">Muted</text>
+    <text x="18" y="82" font-family="DejaVu Sans Mono,monospace" font-size="27">#5F5B51</text>
+  </g>
+  <g transform="translate(480 330)" fill="#FFFFFF">
+    <rect width="240" height="110" fill="#756F61"/>
+    <text x="18" y="39" font-size="20" font-weight="bold">Line</text>
+    <text x="18" y="82" font-family="DejaVu Sans Mono,monospace" font-size="27">#756F61</text>
+  </g>
+  <g transform="translate(720 330)" fill="#111111">
+    <rect width="240" height="110" fill="#F1ECD9"/>
+    <text x="18" y="39" font-size="20" font-weight="bold">Surface</text>
+    <text x="18" y="82" font-family="DejaVu Sans Mono,monospace" font-size="27">#F1ECD9</text>
+  </g>
+  <rect x="0.5" y="0.5" width="959" height="439" fill="none" stroke="#111111" stroke-opacity="0.2"/>
+</svg>

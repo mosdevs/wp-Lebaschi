@@ -1,0 +1,56 @@
+name: lebaschi
+x-wp-environment: &wp-env
+  WORDPRESS_DB_HOST: db:3306
+  WORDPRESS_DB_NAME: lebaschi
+  WORDPRESS_DB_USER: lebaschi
+  WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:?Run tools/prepare.php first}
+  WORDPRESS_SITE_URL: http://127.0.0.1:${SITE_PORT:-8090}
+  WORDPRESS_AUTH_SEED: ${AUTH_SEED:?Run tools/prepare.php first}
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: lebaschi
+      MARIADB_USER: lebaschi
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Run tools/prepare.php first}
+    volumes:
+      - data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 4s
+      start_period: 15s
+      timeout: 5s
+      retries: 25
+  wordpress:
+    image: wordpress:php8.3-apache
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SITE_PORT:-8090}:80"
+    environment: *wp-env
+    volumes:
+      - ./wordpress:/var/www/html
+      - ./tools/local.ini:/usr/local/etc/php/conf.d/zz-lebaschi.ini:ro
+  cli:
+    image: wordpress:cli-php8.3
+    profiles: ["tools"]
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      <<: *wp-env
+      HOME: /tmp
+      WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./wordpress:/var/www/html
+      - ./tools:/project:ro
+      - ./.local/photos:/photos:ro
+      - ./tools/local.ini:/usr/local/etc/php/conf.d/zz-lebaschi.ini:ro
+volumes:
+  data:

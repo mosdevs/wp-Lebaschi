@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+for dependency in docker php; do
+    if ! command -v "$dependency" >/dev/null 2>&1; then
+        printf 'Required command is missing: %s\n' "$dependency" >&2
+        exit 1
+    fi
+done
+if [ ! -f wordpress/wp-settings.php ] || [ ! -f wordpress/wp-content/plugins/woocommerce/woocommerce.php ]; then
+    printf 'This project requires the supplied WordPress core and WooCommerce files.\n' >&2
+    exit 1
+fi
+php tools/prepare.php
+docker compose up -d --wait
+if ! tools/wp core is-installed >/dev/null 2>&1; then
+    # wp_install is bootstrapped under WP_INSTALLING by wp eval-file --skip-wordpress.
+    sed -n 's/^Password: //p' .local/admin.txt | tools/wp eval-file /project/install-fresh.php --skip-wordpress
+    tools/wp plugin activate woocommerce lebaschi-store
+    tools/wp language core install fa_IR --activate
+    tools/wp language plugin install woocommerce fa_IR
+    tools/wp eval-file /project/import-media.php
+    tools/wp theme activate lebaschi
+    tools/wp eval-file /project/seed.php
+fi
+tools/wp core is-installed
+printf 'Site is running. Open the URL in .local/admin.txt. Credentials are stored privately in that file.\n'

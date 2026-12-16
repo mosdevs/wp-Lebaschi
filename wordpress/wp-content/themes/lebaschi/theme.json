@@ -1,0 +1,52 @@
+{
+  "version": 3,
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "paper",
+          "name": "کرم لباسچی",
+          "color": "#FEF9E5"
+        },
+        {
+          "slug": "orange",
+          "name": "نارنجی",
+          "color": "#E8581E"
+        },
+        {
+          "slug": "ink",
+          "name": "جوهر",
+          "color": "#111111"
+        },
+        {
+          "slug": "surface",
+          "name": "سطح دوم",
+          "color": "#F1ECD9"
+        },
+        {
+          "slug": "navy",
+          "name": "سرمه‌ای",
+          "color": "#202942"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "Vazirmatn, Tahoma, sans-serif",
+          "slug": "vazirmatn",
+          "name": "وزیرمتن"
+        }
+      ]
+    },
+    "layout": {
+      "contentSize": "800px",
+      "wideSize": "1280px"
+    }
+  },
+  "styles": {
+    "typography": {
+      "fontFamily": "var:preset|font-family|vazirmatn"
+    }
+  }
+}

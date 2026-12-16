@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+umask 077
+mkdir -p .local/backups
+stamp=$(date -u +%Y%m%dT%H%M%SZ)
+target=".local/backups/lebaschi-$stamp.sql.gz"
+content=".local/backups/lebaschi-content-$stamp.tar.gz"
+docker compose exec -T db sh -c 'exec mariadb-dump --single-transaction --quick --skip-lock-tables -u"$MARIADB_USER" -p"$MARIADB_PASSWORD" "$MARIADB_DATABASE"' | gzip > "$target"
+gzip -t "$target"
+tar -czf "$content" -C wordpress wp-content/uploads wp-content/themes/lebaschi wp-content/plugins/lebaschi-store
+gzip -t "$content"
+(
+    cd .local/backups
+    sha256sum "lebaschi-$stamp.sql.gz" "lebaschi-content-$stamp.tar.gz" > "lebaschi-$stamp.sha256"
+)
+printf 'Database backup saved to %s\nContent backup saved to %s\n' "$target" "$content"
